@@ -1,6 +1,10 @@
 # BLUEPRINT AUDIT — Peel 3 Drafting Layers at +5s Cost (4 Buildings, 32 Revisions)
 
-An original offline HTML5 architectural spot-the-difference game built for the make.fun `$100` bounty (`best-spot-the-difference-game-20261215-0400`).
+[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/fariddesu/blueprint-audit/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/fariddesu/blueprint-audit/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+
+An original offline HTML5 architectural spot-the-difference game built for the [make.fun $100 Spot the Difference Bounty](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400).
 
 ## Systemic Hook
 
