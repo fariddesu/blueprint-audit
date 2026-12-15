@@ -1,0 +1,6 @@
+[
+  { "name": "01-mid-audit.png", "query": "?shot=mid" },
+  { "name": "02-layer-peel.png", "query": "?shot=peel" },
+  { "name": "03-pavilion-reticle.png", "query": "?shot=pavilion" },
+  { "name": "04-audit-complete.png", "query": "?shot=complete" }
+]

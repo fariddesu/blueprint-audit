@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLUEPRINT AUDIT — Peel 3 Drafting Layers at +5s Cost (4 Buildings, 32 Revisions)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="audit-shell">
+    <!-- Top Editorial HUD -->
+    <header id="hud-header" class="hud-header" role="banner">
+      <div class="brand-cluster">
+        <div class="brand-seal" aria-hidden="true">BA</div>
+        <div class="brand-titles">
+          <div class="brand-name">BLUEPRINT AUDIT</div>
+          <div class="plate-switcher">
+            <button id="btn-prev-plate" class="icon-btn" type="button" title="Previous Building ([)" aria-label="Previous Building">&#9664;</button>
+            <span id="hud-plate" class="plate-label">PLATE 2/4 · COURTYARD LIBRARY</span>
+            <button id="btn-next-plate" class="icon-btn" type="button" title="Next Building (])" aria-label="Next Building">&#9654;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" role="status" aria-live="polite">
+        <div class="kpi-pill kpi-found">
+          <span class="kpi-label">FOUND</span>
+          <strong id="hud-found" class="kpi-value">0/8</strong>
+        </div>
+        <div class="kpi-pill kpi-remaining">
+          <span class="kpi-label">REMAINING</span>
+          <strong id="hud-remaining" class="kpi-value">8</strong>
+        </div>
+        <div class="kpi-pill kpi-time">
+          <span class="kpi-label">TIME</span>
+          <strong id="hud-time" class="kpi-value">00:00</strong>
+        </div>
+        <div class="kpi-pill kpi-swaps">
+          <span class="kpi-label">SWAPS</span>
+          <strong id="hud-swaps" class="kpi-value">0 (+0s)</strong>
+        </div>
+        <div class="kpi-pill kpi-strikes">
+          <span class="kpi-label">STRIKES</span>
+          <strong id="hud-strikes" class="kpi-value">0/3</strong>
+        </div>
+        <div class="kpi-pill kpi-hints">
+          <span class="kpi-label">HINTS</span>
+          <strong id="hud-hints" class="kpi-value">2</strong>
+        </div>
+        <div class="kpi-pill kpi-score">
+          <span class="kpi-label">SCORE</span>
+          <strong id="hud-score" class="kpi-value">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dual Side-by-Side Architectural Cutaway Stage -->
+    <main id="audit-stage" class="audit-stage" role="main">
+      <section class="plate-frame" aria-label="Master Plan">
+        <div class="plate-caption">
+          <span class="caption-code">A · MASTER PLAN</span>
+          <span class="caption-sub">APPROVED ELEVATION</span>
+          <span id="left-layer-tag" class="layer-tag">LAYER: ALL</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-left" width="1200" height="672" aria-label="Master Plan architectural cutaway"></canvas>
+        </div>
+      </section>
+
+      <section class="plate-frame" aria-label="As-Built Revision">
+        <div class="plate-caption">
+          <span class="caption-code">B · AS-BUILT REVISION</span>
+          <span id="hud-coord" class="caption-coord">GRID --</span>
+          <span id="right-layer-tag" class="layer-tag">LAYER: ALL</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-right" width="1200" height="672" aria-label="As-Built Revision architectural cutaway"></canvas>
+        </div>
+      </section>
+
+      <!-- Completion / Campaign Roster Overlay -->
+      <div id="complete-overlay" class="complete-overlay hidden" role="dialog" aria-modal="false" aria-label="Audit Summary">
+        <div class="complete-card">
+          <div class="complete-top">
+            <div>
+              <div id="complete-kicker" class="complete-kicker">AUDIT CERTIFIED · PLATE 2/4</div>
+              <h2 id="complete-title" class="complete-title">COURTYARD LIBRARY — ALL 8 REVISIONS RINGED</h2>
+            </div>
+            <div class="grade-badge">
+              <span class="grade-label">GRADE</span>
+              <strong id="complete-grade" class="grade-letter">S</strong>
+            </div>
+          </div>
+
+          <div class="complete-stats">
+            <div class="stat-box"><span>FOUND</span><strong id="stat-found">8/8</strong></div>
+            <div class="stat-box"><span>REMAINING</span><strong id="stat-remaining">0</strong></div>
+            <div class="stat-box"><span>FINAL TIME</span><strong id="stat-time">02:37</strong></div>
+            <div class="stat-box"><span>LAYER SWAPS</span><strong id="stat-swaps">3 (+15s)</strong></div>
+            <div class="stat-box"><span>STRIKES</span><strong id="stat-strikes">0/3</strong></div>
+            <div class="stat-box"><span>SCORE</span><strong id="stat-score">3,480</strong></div>
+          </div>
+
+          <div class="roster-header">
+            <span>CAMPAIGN LEDGER · 4 BUILDINGS · 32 REVISIONS TOTAL</span>
+            <span id="roster-progress" class="roster-progress">1 / 4 AUDITED</span>
+          </div>
+          <div id="roster-grid" class="roster-grid"></div>
+
+          <div class="complete-actions">
+            <button id="btn-replay-plate" class="action-btn secondary" type="button">Replay Plate (R)</button>
+            <button id="btn-next-campaign" class="action-btn primary" type="button">Next Building &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strikeout Overlay -->
+      <div id="fail-overlay" class="complete-overlay hidden" role="dialog" aria-modal="false" aria-label="Audit Rejected">
+        <div class="complete-card fail-card">
+          <div class="complete-top">
+            <div>
+              <div class="complete-kicker fail-kicker">3 FALSE MARKS · AUDIT HALTED</div>
+              <h2 id="fail-title" class="complete-title">REDLINE LIMIT REACHED</h2>
+            </div>
+            <div class="grade-badge fail-badge">
+              <span class="grade-label">STRIKES</span>
+              <strong class="grade-letter">3/3</strong>
+            </div>
+          </div>
+          <p id="fail-summary" class="fail-summary">Peel a drafting layer (1–3) to isolate revisions cleanly before marking.</p>
+          <div class="complete-actions">
+            <button id="btn-retry-plate" class="action-btn primary" type="button">Retry Plate (R)</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom 3-Layer Peel Bar & Controls -->
+    <footer id="hud-footer" class="hud-footer" role="contentinfo">
+      <div class="layer-dock" role="group" aria-label="Drafting Layer Peel Controls">
+        <span class="dock-tag">PEEL LAYERS</span>
+        <button id="btn-layer-all" class="layer-btn active" data-layer="all" type="button">
+          <kbd>0</kbd><span>ALL</span>
+        </button>
+        <button id="btn-layer-structure" class="layer-btn" data-layer="structure" type="button">
+          <kbd>1</kbd><span>STRUCT</span><em id="rem-structure" class="layer-count">2</em>
+        </button>
+        <button id="btn-layer-fixtures" class="layer-btn" data-layer="fixtures" type="button">
+          <kbd>2</kbd><span>FIXTURES</span><em id="rem-fixtures" class="layer-count">3</em>
+        </button>
+        <button id="btn-layer-details" class="layer-btn" data-layer="details" type="button">
+          <kbd>3</kbd><span>DETAILS</span><em id="rem-details" class="layer-count">3</em>
+        </button>
+        <span class="peel-cost-badge">+5s / PEEL</span>
+      </div>
+
+      <div id="hud-toast" class="hud-toast" aria-live="polite">Click either plan · Arrows/WASD + Enter · Peel layers 1–3 (+5s)</div>
+
+      <div class="tool-dock">
+        <button id="btn-hint" class="tool-btn hint-btn" type="button" title="Quadrant Hint (H, +10s)">
+          <kbd>H</kbd><span>HINT +10s</span>
+        </button>
+        <button id="btn-reset" class="tool-btn" type="button" title="Reset Plate (R)">
+          <kbd>R</kbd><span>RESET</span>
+        </button>
+        <button id="btn-audio" class="tool-btn" type="button" title="Toggle Audio (M)">
+          <kbd>M</kbd><span id="audio-label">SFX ON</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
